@@ -1,0 +1,43 @@
+---
+import { portfolio } from '../../data/config';
+import { srcset } from '../../lib/img';
+import SectionLabel from '../ui/SectionLabel.astro';
+
+// Variasi rasio supaya grid terasa seperti dinding galeri
+const ratios = ['aspect-[4/5]', 'aspect-[4/3]', 'aspect-[4/5]', 'aspect-[4/3]', 'aspect-[4/5]', 'aspect-[4/3]'];
+---
+<section id="portofolio" class="container-x py-24 sm:py-32" aria-labelledby="portofolio-title">
+  <div data-reveal>
+    <div data-reveal-item><SectionLabel index="03" text="Portofolio" /></div>
+    <h2 id="portofolio-title" class="h-display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,5rem)]" data-reveal-item>
+      Beberapa momen yang pernah kami rapikan.
+    </h2>
+  </div>
+
+  <ul class="mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    {portfolio.map((item, i) => (
+      <li class:list={['group', i % 3 === 1 && 'lg:mt-16']}>
+        <figure>
+          <div class="frame">
+            <div class:list={['frame-img', ratios[i]]} data-curtain>
+              <img
+                src={item.img}
+                srcset={srcset(item.img, [480, 720, 900])}
+                sizes="(min-width:1024px) 31vw, (min-width:640px) 48vw, 92vw"
+                alt={`Foto dokumentasi ${item.title}`}
+                width="900"
+                height="1125"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <figcaption class="mt-4 flex items-baseline justify-between gap-4">
+            <span class="text-lg font-semibold tracking-tight">{item.title}</span>
+            <span class="label shrink-0 text-muted">{item.category} · {item.year}</span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>

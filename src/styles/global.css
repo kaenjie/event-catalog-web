@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #f5f2ea;
+  --color-cream-200: #ebe6da;
+  --color-cream-300: #ddd6c6;
+  --color-forest: #0e1f17;
+  --color-forest-800: #1a3126;
+  --color-forest-700: #2a4436;
+  --color-terracotta: #d9773a;
+  /* Varian gelap terakota untuk TEKS di atas krem (kontras AA 4.8:1) */
+  --color-terracotta-ink: #a8521f;
+  --color-muted: #5c625d;
+  --color-muted-dark: #9aa39c;
+  --color-line: #0e1f1726;
+
+  --font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-label: 'Oswald', 'Arial Narrow', ui-sans-serif, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-3: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-cream text-forest font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-terracotta);
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10;
+  }
+  .label {
+    @apply font-label text-xs font-medium uppercase tracking-[0.18em];
+  }
+  .h-display {
+    @apply font-display font-semibold tracking-[-0.04em] leading-[0.95];
+  }
+
+  /* Kartu bergaya bingkai galeri */
+  .frame {
+    @apply border border-line bg-cream p-2 sm:p-3;
+  }
+  .frame-img {
+    @apply relative overflow-hidden bg-cream-200;
+  }
+  .frame-img img {
+    @apply h-full w-full object-cover;
+    transition: transform 1s var(--ease-out-3);
+  }
+  .group:hover .frame-img img,
+  .group:focus-within .frame-img img {
+    transform: scale(1.06);
+  }
+
+  /* Tombol pill outline */
+  .btn,
+  .btn-outline,
+  .btn-outline-light,
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-medium transition-colors duration-500;
+  }
+  .btn-outline {
+    @apply border-forest/40 text-forest hover:border-forest hover:bg-forest hover:text-cream;
+  }
+  .btn-outline-light {
+    @apply border-cream/40 text-cream hover:border-cream hover:bg-cream hover:text-forest;
+  }
+  .btn-primary {
+    @apply border-terracotta bg-terracotta text-forest hover:bg-forest hover:text-cream hover:border-forest;
+  }
+
+  /* Tautan teks dengan panah ↗ dan garis bawah memanjang */
+  .arrow-link {
+    @apply relative inline-flex items-center gap-1.5 font-medium;
+  }
+  .arrow-link .al-text {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.7s var(--ease-out-expo);
+    padding-bottom: 2px;
+  }
+  .arrow-link:hover .al-text,
+  .arrow-link:focus-visible .al-text {
+    background-size: 100% 1px;
+  }
+  .arrow-link .al-arrow,
+  [class*='btn'] .al-arrow {
+    display: inline-block;
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .arrow-link:hover .al-arrow,
+  [class*='btn']:hover .al-arrow,
+  .group:hover .al-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  /* Input form */
+  .field {
+    @apply w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-[15px] text-forest placeholder:text-muted/70 transition-colors focus:border-forest focus:outline-none;
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 1px;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-terracotta-ink;
+  }
+}
+
+/* Keadaan awal animasi — hanya aktif bila JS + motion diizinkan */
+.motion-ok [data-hero-line] > span {
+  transform: translateY(110%);
+}
+.motion-ok [data-hero-photo] {
+  opacity: 0;
+}
+.motion-ok [data-hero-fade] {
+  opacity: 0;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

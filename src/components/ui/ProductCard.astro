@@ -1,0 +1,69 @@
+---
+/**
+ * Kartu produk berbingkai. Dipakai di carousel (home) dan grid katalog.
+ * variant="catalog" menampilkan tombol + / pengatur jumlah (diisi oleh scripts/catalog.ts).
+ */
+import type { Product } from '../../lib/api';
+import { formatRupiah } from '../../lib/format';
+
+interface Props {
+  product: Product;
+  variant?: 'carousel' | 'catalog';
+  dark?: boolean;
+}
+const { product: p, variant = 'carousel', dark = false } = Astro.props;
+const isCatalog = variant === 'catalog';
+---
+<article
+  class:list={[
+    'group flex h-full flex-col border p-2 sm:p-3',
+    dark ? 'border-cream/15 bg-forest-800' : 'border-line bg-cream',
+  ]}
+  data-product-card={isCatalog ? '' : undefined}
+  data-id={p.id}
+  data-nama={p.nama}
+  data-harga={p.hargaPerHari}
+  data-kategori={p.kategori}
+  data-search={`${p.nama} ${p.kategori} ${p.deskripsiSingkat}`.toLowerCase()}
+>
+  <div class:list={['frame-img', isCatalog ? 'aspect-square' : 'aspect-[4/5]']} data-curtain={isCatalog ? undefined : ''}>
+    <img
+      src={p.foto}
+      alt={`Foto ${p.nama}`}
+      width="800"
+      height="800"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="flex flex-1 flex-col gap-1 px-1 pt-3 pb-1">
+    <p class:list={['label text-[10px]', dark ? 'text-muted-dark' : 'text-muted']}>{p.kategori}</p>
+    <h3 class="text-base font-semibold tracking-tight sm:text-lg">{p.nama}</h3>
+    {isCatalog && <p class="line-clamp-2 text-sm text-muted">{p.deskripsiSingkat}</p>}
+    <div class:list={['mt-auto flex justify-between gap-2 pt-2', isCatalog ? 'flex-col items-stretch sm:flex-row sm:items-end' : 'items-end']}>
+      <p class="text-sm whitespace-nowrap">
+        <span class="font-semibold">{formatRupiah(p.hargaPerHari)}</span>
+        <span class:list={[dark ? 'text-muted-dark' : 'text-muted']}>/hari</span>
+      </p>
+      {
+        isCatalog && (
+          <div class="flex shrink-0 justify-end" data-card-control>
+            <button
+              type="button"
+              class="grid h-10 w-10 place-items-center rounded-full border border-forest/30 text-xl leading-none transition-colors duration-300 hover:border-forest hover:bg-forest hover:text-cream"
+              data-add
+              aria-label={`Tambah ${p.nama} ke pesanan`}
+            >
+              +
+            </button>
+            <div class="flex flex-1 items-center justify-between rounded-full border border-forest bg-forest text-cream sm:flex-none" data-stepper hidden>
+              <button type="button" class="grid h-10 w-9 place-items-center rounded-full text-lg leading-none hover:text-terracotta" data-dec aria-label={`Kurangi jumlah ${p.nama}`}>−</button>
+              <span class="min-w-6 text-center text-sm font-semibold tabular-nums" data-qty aria-live="polite">0</span>
+              <button type="button" class="grid h-10 w-9 place-items-center rounded-full text-lg leading-none hover:text-terracotta" data-inc aria-label={`Tambah jumlah ${p.nama}`}>+</button>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</article>

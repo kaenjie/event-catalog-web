@@ -1,0 +1,14 @@
+---
+interface Props {
+  index?: string;
+  text: string;
+  dark?: boolean;
+  class?: string;
+}
+const { index, text, dark = false, class: cls = '' } = Astro.props;
+---
+<p class:list={['label flex items-center gap-3', dark ? 'text-muted-dark' : 'text-muted', cls]}>
+  {index && <span>{index}</span>}
+  <span class:list={['h-px w-8', dark ? 'bg-cream/30' : 'bg-forest/30']} aria-hidden="true"></span>
+  <span>{text}</span>
+</p>

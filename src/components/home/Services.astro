@@ -1,0 +1,43 @@
+---
+import { services } from '../../data/config';
+import SectionLabel from '../ui/SectionLabel.astro';
+import ArrowLink from '../ui/ArrowLink.astro';
+---
+<section id="layanan" class="bg-forest text-cream" aria-labelledby="layanan-title">
+  <div class="container-x py-24 sm:py-32">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+      <div data-reveal-item>
+        <SectionLabel index="01" text="Layanan" dark />
+        <h2 id="layanan-title" class="h-display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,5rem)]">
+          Satu tim untuk setiap jenis perayaan.
+        </h2>
+      </div>
+      <div data-reveal-item>
+        <ArrowLink href="/katalog" label="Lihat perlengkapan" class="text-terracotta" />
+      </div>
+    </div>
+
+    <ul class="mt-14 grid gap-px bg-cream/10 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+      {services.map((s, i) => (
+        <li class="group relative isolate flex min-h-[260px] flex-col overflow-hidden bg-forest p-6 sm:p-8 lg:min-h-[320px]" data-reveal-item>
+          <span
+            class="pointer-events-none absolute -right-2 -bottom-8 -z-10 select-none font-display text-[10rem] font-semibold leading-none tracking-[-0.06em] text-cream/[0.06] transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover:-translate-y-2 sm:text-[12rem]"
+            aria-hidden="true"
+          >
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="label text-muted-dark">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-auto text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{s.title}</h3>
+          <p class="mt-3 max-w-xs text-sm text-cream/70">{s.desc}</p>
+        </li>
+      ))}
+      <li class="flex min-h-[260px] flex-col justify-between bg-forest-800 p-6 sm:p-8 lg:min-h-[320px]" data-reveal-item>
+        <span class="label text-muted-dark">Tidak ada di daftar?</span>
+        <div>
+          <p class="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">Acara khusus juga bisa.</p>
+          <a href="#faq" class="btn-outline-light mt-5">Tanya kami <span class="al-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

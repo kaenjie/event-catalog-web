@@ -1,0 +1,73 @@
+---
+import { site, heroPhotos } from '../../data/config';
+
+// Posisi foto: mobile → desktop. speed = kecepatan parallax/mouse (beda tiap foto).
+// from = arah masuk saat intro (dari luar layar sesuai posisinya), rot = rotasi awal (derajat).
+const layout = [
+  { pos: 'left-[3%] top-[13%] w-[24vw] sm:left-[4%] sm:top-[16%] md:w-[13vw]', ratio: 'aspect-[4/5]', speed: 0.6, from: 'left', rot: -8 },
+  { pos: 'left-[34%] top-[9%] w-[18vw] sm:left-[28%] sm:top-[9%] md:w-[9vw]', ratio: 'aspect-square', speed: 1.2, from: 'top', rot: 7 },
+  { pos: 'right-[24%] top-[7%] hidden md:block md:top-[5%] md:w-[8.5vw]', ratio: 'aspect-[3/4]', speed: 0.9, from: 'top', rot: -6 },
+  { pos: 'right-[3%] top-[15%] w-[26vw] sm:right-[4%] sm:top-[13%] md:right-[2.5%] md:w-[12.5vw]', ratio: 'aspect-[4/3]', speed: 0.5, from: 'right', rot: 9 },
+  { pos: 'left-[5%] bottom-[16%] w-[22vw] sm:bottom-[14%] md:w-[11vw]', ratio: 'aspect-[3/4]', speed: 1, from: 'left', rot: 6 },
+  { pos: 'left-[19%] bottom-[5%] hidden md:block md:w-[8vw]', ratio: 'aspect-square', speed: 1.4, from: 'bottom', rot: -9 },
+  { pos: 'right-[19%] bottom-[10%] w-[20vw] sm:bottom-[9%] sm:right-[32%] md:right-[19%] md:bottom-[6%] md:w-[9vw]', ratio: 'aspect-[4/5]', speed: 0.8, from: 'bottom', rot: 8 },
+  { pos: 'right-[4%] bottom-[17%] w-[24vw] sm:bottom-[15%] md:w-[12vw]', ratio: 'aspect-[3/4]', speed: 0.65, from: 'right', rot: -7 },
+];
+
+const lines = ['Acara yang tenang,', 'momen yang', 'dikenang.'];
+---
+<section class="relative isolate h-svh min-h-[600px] overflow-hidden" data-hero aria-labelledby="hero-title">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    {heroPhotos.map((photo, i) => {
+      const l = layout[i % layout.length];
+      return (
+        <div class:list={['absolute', l.pos]} data-parallax data-speed={l.speed}>
+          <div data-mouse>
+            <div data-float>
+              <div
+                class:list={['overflow-hidden bg-cream-200 shadow-[0_20px_40px_-24px_rgba(14,31,23,0.45)] will-change-transform', l.ratio]}
+                data-hero-photo
+                data-from={l.from}
+                data-rot={l.rot}
+              >
+                <img
+                  src={photo.src}
+                  alt=""
+                  width="600"
+                  height="750"
+                  class="h-full w-full object-cover"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="container-x flex h-full flex-col items-center justify-center text-center">
+    <p class="label mb-5 text-muted sm:mb-7" data-hero-fade>Sejak {site.since} · Event Organizer</p>
+    <h1 id="hero-title" class="h-display text-[clamp(2.6rem,11vw,8rem)] md:text-[clamp(3rem,min(7vw,11vh),7.5rem)]">
+      {lines.map((line) => (
+        <span class="block overflow-hidden pb-[0.06em]" data-hero-line>
+          <span class="block">{line}</span>
+        </span>
+      ))}
+    </h1>
+    <p class="mt-6 max-w-sm text-[15px] text-muted sm:mt-8 sm:max-w-md sm:text-base" data-hero-fade>
+      Pernikahan, ulang tahun, acara kantor, seminar, dan komunitas — dirancang rapi dari konsep sampai hari-H.
+    </p>
+  </div>
+
+  <a
+    href="#pernyataan"
+    class="absolute bottom-6 left-1/2 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full border border-forest/30 transition-colors duration-500 hover:border-forest hover:bg-forest hover:text-cream sm:bottom-10"
+    aria-label="Gulir ke bagian berikutnya"
+    data-hero-fade
+  >
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+  </a>
+</section>

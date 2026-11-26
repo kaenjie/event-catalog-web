@@ -1,0 +1,24 @@
+---
+import { stats } from '../../data/config';
+---
+<section class="border-b border-line" aria-label="Angka pencapaian">
+  <dl class="container-x grid grid-cols-2 lg:grid-cols-4" data-reveal>
+    {stats.map((s, i) => (
+      <div
+        class:list={[
+          'flex flex-col gap-3 py-12 sm:py-16',
+          i % 2 === 1 && 'border-l border-line pl-5 sm:pl-8',
+          i >= 2 && 'border-t border-line lg:border-t-0',
+          i === 2 && 'lg:border-l lg:pl-8',
+          i > 0 && 'lg:pl-8',
+        ]}
+        data-reveal-item
+      >
+        <dt class="label order-2 text-muted">{s.label}</dt>
+        <dd class="h-display order-1 text-[clamp(3rem,9vw,7rem)] tabular-nums">
+          <span data-count={s.value}>{s.value}</span><span class="text-terracotta-ink">{s.suffix}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

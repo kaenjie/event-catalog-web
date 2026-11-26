@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Statement from '../components/home/Statement.astro';
+import Stats from '../components/home/Stats.astro';
+import Services from '../components/home/Services.astro';
+import ScrollText from '../components/home/ScrollText.astro';
+import ProductCarousel from '../components/home/ProductCarousel.astro';
+import Portfolio from '../components/home/Portfolio.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Faq from '../components/home/Faq.astro';
+---
+<BaseLayout>
+  <Hero />
+  <Statement />
+  <Stats />
+  <Services />
+  <ScrollText />
+  <ProductCarousel />
+  <Portfolio />
+  <Testimonials />
+  <HowItWorks />
+  <Faq />
+</BaseLayout>
+
+<script>
+  import '../scripts/home';
+</script>

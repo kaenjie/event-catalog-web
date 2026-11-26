@@ -1,0 +1,17 @@
+---
+import { statement } from '../../data/config';
+import SectionLabel from '../ui/SectionLabel.astro';
+---
+<section id="pernyataan" class="bg-forest text-cream" aria-labelledby="statement-title">
+  <div class="container-x grid gap-10 py-24 sm:py-32 md:grid-cols-12 lg:py-40" data-reveal>
+    <div class="md:col-span-3" data-reveal-item>
+      <SectionLabel text="Tentang kami" dark />
+    </div>
+    <div class="md:col-span-9">
+      <h2 id="statement-title" class="h-display text-[clamp(2rem,5.6vw,5rem)] !leading-[1.02]" data-reveal-item>
+        {statement.title}
+      </h2>
+      <p class="mt-8 max-w-xl text-base text-cream/75 sm:text-lg" data-reveal-item>{statement.body}</p>
+    </div>
+  </div>
+</section>

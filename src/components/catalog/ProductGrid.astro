@@ -1,0 +1,21 @@
+---
+import type { Product } from '../../lib/api';
+import ProductCard from '../ui/ProductCard.astro';
+interface Props {
+  products: Product[];
+}
+const { products } = Astro.props;
+---
+<div>
+  <h2 class="sr-only">Daftar produk</h2>
+  <p class="label mt-8 mb-4 text-muted" aria-live="polite"><span data-result-count>{products.length}</span> produk</p>
+  <ul class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3" data-grid>
+    {products.map((p) => (
+      <li data-grid-item><ProductCard product={p} variant="catalog" /></li>
+    ))}
+  </ul>
+  <div class="hidden flex-col items-center border border-dashed border-forest/25 px-6 py-16 text-center data-[show]:flex" data-no-result>
+    <p class="text-lg font-semibold">Produk tidak ditemukan</p>
+    <p class="mt-1 text-sm text-muted">Coba kata kunci lain atau pilih kategori “Semua”.</p>
+  </div>
+</div>

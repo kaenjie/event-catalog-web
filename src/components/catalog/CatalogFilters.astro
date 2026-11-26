@@ -1,0 +1,28 @@
+---
+import type { Category } from '../../lib/api';
+interface Props {
+  categories: Category[];
+}
+const { categories } = Astro.props;
+---
+<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between" data-filters>
+  <div class="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+    <div class="flex w-max gap-2" role="group" aria-label="Filter kategori">
+      {['Semua', ...categories].map((c, i) => (
+        <button
+          type="button"
+          class="rounded-full border border-forest/25 px-4 py-2 text-sm whitespace-nowrap transition-colors duration-300 hover:border-forest aria-pressed:border-forest aria-pressed:bg-forest aria-pressed:text-cream"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-chip={i === 0 ? '' : c}
+        >
+          {c}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="relative md:w-72">
+    <label for="cari" class="sr-only">Cari produk</label>
+    <svg class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4" /></svg>
+    <input id="cari" type="search" placeholder="Cari produk…" autocomplete="off" class="field !rounded-full !pl-10" data-search />
+  </div>
+</div>

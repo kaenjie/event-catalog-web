@@ -1,0 +1,24 @@
+---
+/** Bar bawah khusus HP/tablet: total + tombol pembuka drawer pesanan. */
+---
+<div
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 backdrop-blur-md lg:hidden"
+  data-mobile-bar
+>
+  <div class="container-x flex items-center justify-between gap-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div class="min-w-0">
+      <p class="text-xs text-muted"><span data-bar-items>0</span> item · <span data-bar-days>0</span> hari</p>
+      <p class="truncate text-lg font-semibold tracking-[-0.03em] tabular-nums" data-bar-total>Rp 0</p>
+    </div>
+    <button
+      type="button"
+      class="relative inline-flex shrink-0 items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-cream"
+      aria-controls="order-panel"
+      aria-expanded="false"
+      data-panel-open
+    >
+      Lihat pesanan
+      <span class="grid h-6 min-w-6 place-items-center rounded-full bg-terracotta px-1.5 text-xs font-semibold text-forest tabular-nums" data-bar-badge>0</span>
+    </button>
+  </div>
+</div>

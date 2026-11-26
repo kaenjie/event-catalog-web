@@ -1,0 +1,53 @@
+---
+import { testimonials } from '../../data/config';
+import { srcset } from '../../lib/img';
+---
+<section class="relative isolate h-[88svh] min-h-[560px] overflow-hidden bg-forest" aria-roledescription="carousel" aria-label="Testimoni klien" data-testimonials>
+  <div class="absolute inset-0 -z-10 overflow-hidden" data-curtain>
+    <div class="absolute inset-0" data-curtain-zoom>
+      {testimonials.map((t, i) => (
+        <img
+          src={t.img}
+          srcset={srcset(t.img, [800, 1200, 1800])}
+          sizes="100vw"
+          alt=""
+          width="1800"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+          class:list={['absolute inset-0 h-full w-full object-cover', i !== 0 && 'opacity-0']}
+          data-t-img
+        />
+      ))}
+    </div>
+  </div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-forest/60 via-forest/10 to-transparent" aria-hidden="true"></div>
+
+  <div class="container-x flex h-full items-end pb-6 sm:pb-12">
+    <div class="w-full max-w-md bg-cream p-6 sm:p-8" data-reveal>
+      <p class="label text-muted" data-reveal-item>Kata mereka</p>
+      <div class="relative mt-4 grid" aria-live="polite" data-reveal-item>
+        {testimonials.map((t, i) => (
+          <figure class:list={['col-start-1 row-start-1', i !== 0 && 'invisible opacity-0']} data-t-quote aria-hidden={i !== 0 ? 'true' : undefined}>
+            <blockquote class="text-xl font-medium leading-snug tracking-[-0.02em] sm:text-2xl">“{t.quote}”</blockquote>
+            <figcaption class="mt-5 text-sm">
+              <span class="font-semibold">{t.name}</span>
+              <span class="text-muted"> — {t.role}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="mt-6 flex items-center justify-between border-t border-line pt-5" data-reveal-item>
+        <p class="label text-muted tabular-nums"><span data-t-index>01</span> / {String(testimonials.length).padStart(2, '0')}</p>
+        <div class="flex gap-2">
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-forest/30 transition-colors duration-500 hover:border-forest hover:bg-forest hover:text-cream" data-t-prev aria-label="Testimoni sebelumnya">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+          </button>
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-forest/30 transition-colors duration-500 hover:border-forest hover:bg-forest hover:text-cream" data-t-next aria-label="Testimoni berikutnya">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
