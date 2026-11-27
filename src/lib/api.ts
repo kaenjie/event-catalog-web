@@ -15,7 +15,13 @@ export async function getProducts(): Promise<ApiResponse<Product[]>> {
   return productsResponse;
 }
 
+/** Produk unggulan diambil bergiliran dari tiap kategori agar carousel bervariasi. */
 export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
-  const { data } = await getProducts();
-  return data.slice(0, limit);
+  const { data, meta } = await getProducts();
+  const groups = meta.categories.map((c) => data.filter((p) => p.kategori === c));
+  const out: Product[] = [];
+  for (let i = 0; out.length < limit && groups.some((g) => i < g.length); i++) {
+    for (const g of groups) if (g[i] && out.length < limit) out.push(g[i]);
+  }
+  return out;
 }

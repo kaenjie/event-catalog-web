@@ -9,7 +9,7 @@ import { site, nav } from '../../data/config';
   <nav class="container-x flex h-16 items-center justify-between sm:h-[72px]" aria-label="Utama">
     <a href="/" class="text-lg font-semibold tracking-[-0.04em] sm:text-xl">{site.name}<span class="text-terracotta">.</span></a>
 
-    <ul class="hidden items-center gap-8 text-sm md:flex">
+    <ul class="hidden items-center gap-8 text-sm lg:flex">
       {nav.map((item) => (
         <li><a href={item.href} class="arrow-link"><span class="al-text">{item.label}</span></a></li>
       ))}
@@ -21,7 +21,7 @@ import { site, nav } from '../../data/config';
       </a>
       <button
         type="button"
-        class="grid h-10 w-10 place-items-center rounded-full border border-forest/30 md:hidden"
+        class="grid h-10 w-10 place-items-center rounded-full border border-forest/30 lg:hidden"
         aria-label="Buka menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -31,37 +31,45 @@ import { site, nav } from '../../data/config';
       </button>
     </div>
   </nav>
-
-  <div
-    id="mobile-menu"
-    class="fixed inset-0 z-50 flex flex-col bg-forest text-cream opacity-0 invisible transition-[opacity,visibility] duration-500 data-[open]:visible data-[open]:opacity-100 md:hidden"
-    data-menu
-    role="dialog"
-    aria-modal="true"
-    aria-label="Menu navigasi"
-  >
-    <div class="container-x flex h-16 items-center justify-between">
-      <span class="text-lg font-semibold tracking-[-0.04em]">{site.name}<span class="text-terracotta">.</span></span>
-      <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-cream/30" aria-label="Tutup menu" data-menu-close>
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" /></svg>
-      </button>
-    </div>
-    <ul class="container-x mt-8 flex flex-col gap-2">
-      {[...nav, { label: 'Katalog', href: '/katalog' }].map((item, i) => (
-        <li class="border-b border-cream/10">
-          <a href={item.href} class="flex items-baseline justify-between py-4 text-4xl font-semibold tracking-[-0.04em]" data-menu-link>
-            {item.label}
-            <span class="label text-muted-dark">0{i + 1}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="container-x mt-auto pb-8 text-sm text-muted-dark">{site.address}</p>
-  </div>
 </header>
 
+<!--
+  Panel menu HP sengaja berada DI LUAR <header>: header memakai backdrop-filter saat di-scroll,
+  dan backdrop-filter/transform membuat "containing block" baru sehingga position:fixed milik
+  anaknya hanya setinggi header (konten halaman jadi tembus). Di sini panel menjadi anak langsung
+  <body>, menutup seluruh layar dengan latar solid, dan berada di atas semua lapisan (z-[100]).
+-->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-[100] flex h-dvh flex-col overflow-y-auto overscroll-contain bg-forest text-cream opacity-0 invisible transition-[opacity,visibility] duration-300 data-[open]:visible data-[open]:opacity-100 lg:hidden"
+  data-menu
+  data-lenis-prevent
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu navigasi"
+  inert
+>
+  <div class="container-x flex h-16 shrink-0 items-center justify-between">
+    <span class="text-lg font-semibold tracking-[-0.04em]">{site.name}<span class="text-terracotta">.</span></span>
+    <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-cream/30" aria-label="Tutup menu" data-menu-close>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" /></svg>
+    </button>
+  </div>
+  <ul class="container-x mt-8 flex flex-col gap-2">
+    {[...nav, { label: 'Katalog', href: '/katalog' }].map((item, i) => (
+      <li class="border-b border-cream/10">
+        <a href={item.href} class="flex items-baseline justify-between py-4 text-4xl font-semibold tracking-[-0.04em]" data-menu-link>
+          {item.label}
+          <span class="label text-muted-dark">0{i + 1}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="container-x mt-auto pt-10 pb-8 text-sm text-muted-dark">{site.address}</p>
+</div>
+
 <script>
-  import { getLenis } from '../../lib/motion';
+  import { getLenis, scrollToHash } from '../../lib/motion';
 
   const header = document.querySelector<HTMLElement>('[data-navbar]')!;
   const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 16);
@@ -71,26 +79,52 @@ import { site, nav } from '../../data/config';
   const menu = document.querySelector<HTMLElement>('[data-menu]')!;
   const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
   const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+  const root = document.documentElement;
+  const CLOSE_MS = 300; // samakan dengan duration-300 pada panel
 
-  const setOpen = (open: boolean) => {
-    menu.toggleAttribute('data-open', open);
-    openBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-    open ? getLenis()?.stop() : getLenis()?.start();
-    if (open) closeBtn.focus();
-    else openBtn.focus({ preventScroll: true });
+  const lockScroll = (lock: boolean) => {
+    // Kunci html & body (iOS Safari butuh keduanya) dan hentikan Lenis
+    root.style.overflow = lock ? 'hidden' : '';
+    document.body.style.overflow = lock ? 'hidden' : '';
+    lock ? getLenis()?.stop() : getLenis()?.start();
   };
+
+  const isOpen = () => menu.hasAttribute('data-open');
+
+  const setOpen = (open: boolean, restoreFocus = true) => {
+    menu.toggleAttribute('data-open', open);
+    menu.inert = !open;
+    openBtn.setAttribute('aria-expanded', String(open));
+    lockScroll(open);
+    if (open) closeBtn.focus({ preventScroll: true });
+    else if (restoreFocus) openBtn.focus({ preventScroll: true });
+  };
+
   openBtn.addEventListener('click', () => setOpen(true));
   closeBtn.addEventListener('click', () => setOpen(false));
-  menu.querySelectorAll('[data-menu-link]').forEach((a) =>
-    a.addEventListener('click', () => {
-      menu.removeAttribute('data-open');
-      openBtn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      getLenis()?.start();
+
+  // Klik menu: tutup panel dulu, baru gulir ke bagian tujuan
+  menu.querySelectorAll<HTMLAnchorElement>('[data-menu-link]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const url = new URL(a.href, location.href);
+      const samePageHash = url.pathname === location.pathname && url.hash && document.querySelector(url.hash);
+      if (!samePageHash) {
+        // Pindah halaman: cukup lepas kunci scroll, biarkan browser bernavigasi
+        setOpen(false, false);
+        return;
+      }
+      e.preventDefault();
+      setOpen(false, false);
+      window.setTimeout(() => scrollToHash(url.hash), CLOSE_MS);
     }),
   );
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.hasAttribute('data-open')) setOpen(false);
+    if (e.key === 'Escape' && isOpen()) setOpen(false);
+  });
+
+  // Layar melebar ke desktop saat menu terbuka → tutup agar scroll tidak terkunci
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches && isOpen()) setOpen(false, false);
   });
 </script>

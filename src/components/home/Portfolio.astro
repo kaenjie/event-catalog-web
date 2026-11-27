@@ -10,7 +10,7 @@ const ratios = ['aspect-[4/5]', 'aspect-[4/3]', 'aspect-[4/5]', 'aspect-[4/3]', 
   <div data-reveal>
     <div data-reveal-item><SectionLabel index="03" text="Portofolio" /></div>
     <h2 id="portofolio-title" class="h-display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,5rem)]" data-reveal-item>
-      Beberapa momen yang pernah kami rapikan.
+      Acara yang memakai perlengkapan kami.
     </h2>
   </div>
 
@@ -24,7 +24,7 @@ const ratios = ['aspect-[4/5]', 'aspect-[4/3]', 'aspect-[4/5]', 'aspect-[4/3]', 
                 src={item.img}
                 srcset={srcset(item.img, [480, 720, 900])}
                 sizes="(min-width:1024px) 31vw, (min-width:640px) 48vw, 92vw"
-                alt={`Foto dokumentasi ${item.title}`}
+                alt={`Perlengkapan ${item.category.toLowerCase()} di ${item.title}`}
                 width="900"
                 height="1125"
                 loading="lazy"

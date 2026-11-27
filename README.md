@@ -1,6 +1,6 @@
 # Kala Event — Landing & Katalog
 
-Situs statis jasa event (Astro + Tailwind CSS v4 + GSAP ScrollTrigger + Lenis).
+Situs statis jasa sewa perlengkapan acara (Astro + Tailwind CSS v4 + GSAP ScrollTrigger + Lenis).
 Semua data masih **dummy**: belum ada backend, database, ataupun pembayaran.
 
 ## Menjalankan
@@ -19,7 +19,7 @@ Butuh Node 18.20+ (disarankan Node 20/22).
 | File | Isi |
 | --- | --- |
 | `src/data/config.ts` | Nama bisnis, tagline, tahun berdiri, nomor WhatsApp (format `62xxx`), alamat, sosial media, angka pencapaian, layanan, testimoni, FAQ, portofolio, foto hero |
-| `src/data/products.ts` | 24 produk netral (`Produk 1`…`Produk 24`, `Kategori A`–`D`), dibungkus seperti respons API: `{ success, data, meta }` |
+| `src/data/products.ts` | 24 alat sewa dummy dalam 5 kategori (Tenda, Kursi & Meja, Sound System, Lighting, Panggung & Dekorasi), dibungkus seperti respons API: `{ success, data, meta }` |
 | `public/products/*.svg` | Foto placeholder produk |
 
 Foto hero, portofolio, dan testimoni memakai URL Unsplash. Ganti URL-nya di `config.ts`.

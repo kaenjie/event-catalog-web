@@ -1,19 +1,19 @@
 ---
-import { services } from '../../data/config';
+import { services, supportServices } from '../../data/config';
 import SectionLabel from '../ui/SectionLabel.astro';
 import ArrowLink from '../ui/ArrowLink.astro';
 ---
-<section id="layanan" class="bg-forest text-cream" aria-labelledby="layanan-title">
+<section id="kategori" class="bg-forest text-cream" aria-labelledby="kategori-title">
   <div class="container-x py-24 sm:py-32">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
       <div data-reveal-item>
-        <SectionLabel index="01" text="Layanan" dark />
-        <h2 id="layanan-title" class="h-display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,5rem)]">
-          Satu tim untuk setiap jenis perayaan.
+        <SectionLabel index="01" text="Kategori sewa" dark />
+        <h2 id="kategori-title" class="h-display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,5rem)]">
+          Semua perlengkapan, satu tempat sewa.
         </h2>
       </div>
       <div data-reveal-item>
-        <ArrowLink href="/katalog" label="Lihat perlengkapan" class="text-terracotta" />
+        <ArrowLink href="/katalog" label="Lihat katalog" class="text-terracotta" />
       </div>
     </div>
 
@@ -32,10 +32,13 @@ import ArrowLink from '../ui/ArrowLink.astro';
         </li>
       ))}
       <li class="flex min-h-[260px] flex-col justify-between bg-forest-800 p-6 sm:p-8 lg:min-h-[320px]" data-reveal-item>
-        <span class="label text-muted-dark">Tidak ada di daftar?</span>
+        <span class="label text-muted-dark">Layanan pendukung</span>
         <div>
-          <p class="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">Acara khusus juga bisa.</p>
-          <a href="#faq" class="btn-outline-light mt-5">Tanya kami <span class="al-arrow" aria-hidden="true">↗</span></a>
+          <ul class="flex flex-wrap gap-2" aria-label="Layanan pendukung">
+            {supportServices.map((s) => <li class="rounded-full border border-cream/25 px-3 py-1 text-sm">{s}</li>)}
+          </ul>
+          <p class="mt-4 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">Kami antar, pasang, bongkar, dan siapkan teknisi.</p>
+          <a href="#faq" class="btn-outline-light mt-5">Tanya biaya antar <span class="al-arrow" aria-hidden="true">↗</span></a>
         </div>
       </li>
     </ul>

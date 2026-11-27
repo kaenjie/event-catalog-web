@@ -44,10 +44,10 @@ function hero() {
     }
     gsap.set(el, { x, y, rotation: rot, scale: 0.85, opacity: 1, force3D: true });
   });
-  const PHOTO_DUR = intro ? 1.6 : 0;
+  const PHOTO_DUR = intro ? 1.0 : 0;
   if (intro) {
   gsap.set(lines, { yPercent: 110, y: 0 });
-  const tl = gsap.timeline({ delay: 0.15 });
+  const tl = gsap.timeline({ delay: 0.1 });
   tl.to(photos, {
     x: 0,
     y: 0,
@@ -55,12 +55,12 @@ function hero() {
     scale: 1,
     duration: PHOTO_DUR,
     ease: 'power4.out', // fase terbang lebih terasa dibanding expo.out, tetap mendarat pelan
-    stagger: { each: 0.06, from: 'random' },
+    stagger: { each: 0.03, from: 'random' },
   })
     // Headline: mask reveal per baris, mulai saat foto ±setengah jalan
-    .to(lines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1 }, 0.5)
+    .to(lines, { yPercent: 0, duration: 0.8, ease: 'expo.out', stagger: 0.07 }, 0.3)
     // Label "Sejak", subjudul, tombol panah menyusul
-    .fromTo(fades, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 }, 1.0);
+    .fromTo(fades, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, 0.6);
   }
 
   // Melayang pelan setelah mendarat — amplitudo & tempo berbeda tiap foto
@@ -74,7 +74,7 @@ function hero() {
         ease: 'sine.inOut',
         repeat: -1,
         yoyo: true,
-        delay: 0.15 + PHOTO_DUR + i * 0.06,
+        delay: 0.1 + PHOTO_DUR + i * 0.03,
       },
     );
   });
@@ -163,7 +163,7 @@ function carousel() {
     track.style.scrollSnapType = 'none';
     gsap.to(track, {
       scrollLeft: target,
-      duration: 0.8,
+      duration: 0.6,
       ease: EASE,
       overwrite: true,
       onComplete: () => {
@@ -203,7 +203,7 @@ function testimonials() {
   const show = (n: number) => {
     const next = (n + imgs.length) % imgs.length;
     if (next === current) return;
-    const d = motion ? 0.9 : 0;
+    const d = motion ? 0.6 : 0;
     gsap.to(imgs[current], { autoAlpha: 0, duration: d, ease: EASE });
     gsap.to(imgs[next], { autoAlpha: 1, duration: d, ease: EASE });
 
